@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<header class="hero"><span class="eyebrow">OUR LITTLE LIBRARY</span><h1>다음 이야기를 만나보세요.</h1><p>좋아하는 장르의 책을 고르고, 읽고 난 생각을 나눠 보세요.</p></header>
+<div id="category-filter" data-url="{% url 'books:filter_category' %}"><a href="{% url 'books:index' %}" class="category-link active" data-category="" aria-current="true">전체</a>
+{% for category in categories %}<a href="?category={{ category.name|urlencode }}" class="category-link" data-category="{{ category.name }}">{{ category.name }}</a> {% endfor %}</div>
+<div class="d-flex justify-content-between mt-3"><span id="book-count" aria-live="polite">전체 · {{ books|length }}권</span><small class="muted">도서 DB 제공: 알라딘 인터넷서점</small></div>
+<p id="feedback" class="feedback" role="status"></p>
+<div class="row row-cols-1 row-cols-md-3 g-4 mb-4" id="books-list" aria-live="polite">
+{% for book in books %}<div class="col"><article class="card book-card h-100"><img src="{{ book.cover }}" alt="{{ book.title }} 표지"><div class="card-body"><small class="muted">{{ book.category.name }} · {{ book.author }}</small><h2 class="card-title mt-2">{{ book.title }}</h2><p class="card-text">{{ book.description|truncatechars:140 }}</p><a href="{% url 'books:detail' book.pk %}" class="btn btn-success mt-auto">책 살펴보기 →</a></div></article></div>{% empty %}<p>등록된 도서가 없습니다.</p>{% endfor %}
+</div>{% endblock %}
